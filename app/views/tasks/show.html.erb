@@ -1,0 +1,13 @@
+<h1><%= @task.title %></h1>
+
+<p><strong>Detail:</strong> <%= @task.details %></p>
+
+<p><strong>Status:</strong>
+  <% if @task.completed %>
+    ☑️ Done
+  <% else %>
+    🔳 Not done
+  <% end %>
+</p>
+
+<%= link_to "Back to list", "/tasks", class: "btn btn-secondary mt-2" %>

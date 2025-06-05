@@ -1,0 +1,21 @@
+<%= form_with(model: @task, local: true) do |form| %>
+  <div class="mb-3">
+    <%= form.label :title %>
+    <%= form.text_field :title, class: "form-control" %>
+  </div>
+
+  <div class="mb-3">
+    <%= form.label :details %>
+    <%= form.text_area :details, class: "form-control" %>
+  </div>
+
+  <%# Ne montre la checkbox que dans edit %>
+  <% unless action_name == "new" %>
+    <div class="form-check mb-3">
+      <%= form.check_box :completed, class: "form-check-input" %>
+      <%= form.label :completed, class: "form-check-label" %>
+    </div>
+  <% end %>
+
+  <%= form.submit class: "btn btn-primary" %>
+<% end %>

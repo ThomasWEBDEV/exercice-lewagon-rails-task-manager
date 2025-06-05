@@ -1,0 +1,23 @@
+<h1>All Tasks</h1>
+
+<%= link_to "New Task", new_task_path, class: "btn btn-primary mb-3" %>
+
+<ul class="list-group">
+  <% @tasks.each do |task| %>
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+      <div>
+        <%= link_to task.title, task_path(task) %><br>
+        <small><%= task.details %></small>
+        <%= link_to "Edit", edit_task_path(task), class: "btn btn-sm btn-outline-secondary mt-1" %>
+        <%= link_to "Delete", task_path(task), method: :delete, data: { confirm: "Are you sure?" }, class: "btn btn-sm btn-outline-danger mt-1 ms-1" %>
+      </div>
+      <div>
+      <% if task.completed %>
+        <i class="fas fa-check-square text-success"></i> Done
+      <% else %>
+        <i class="far fa-square text-muted"></i> Not done
+      <% end %>
+      </div>
+    </li>
+  <% end %>
+</ul>
